@@ -1,0 +1,23 @@
+/Codefirst Schema/Netbeans Java Maven Project/CMS/target/
+
+# Maven output
+**/target/
+
+# NetBeans private state
+**/nbproject/private/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# Compiled Java
+*.class
+
+# Logs
+*.log
+
+# Local secrets and environment files
+.env
+*.env
+application-local.properties
