@@ -21,5 +21,5 @@ $$;
 
 -- Check the current value, call the procedure, then check again.
 SELECT court_id, court_name FROM court WHERE court_id = 1;
-CALL rename_court(1, 'Cairo Civil and Commercial Court');
+CALL rename_court(1, 'Cairo Civil AND Commercial Court');
 SELECT court_id, court_name FROM court WHERE court_id = 1;
