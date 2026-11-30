@@ -10,12 +10,12 @@ import jakarta.persistence.Table;
 
 
 @Entity
-@Table(name = "Department")
+@Table(name = "department")
 public class Department {
     @Id
-    @Column(name = "Department_Number", nullable = false)
+    @Column(name = "department_number", nullable = false)
     private int departmentNumber;
-    @Column(name = "Department_Name", nullable = false,unique=true,length=100)
+    @Column(name = "department_name", nullable = false,unique=true,length=100)
     private String departmentName;
     public Department(String name,int num){
         departmentName=name;
@@ -24,7 +24,7 @@ public class Department {
      public void setdname(String n){
          departmentName=n;
     }
-    public void etdnumber(int num){
+    public void setdnumber(int num){
          departmentNumber=num;
     }
     public String getdname(){

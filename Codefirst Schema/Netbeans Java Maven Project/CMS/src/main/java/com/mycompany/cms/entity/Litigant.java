@@ -10,34 +10,34 @@ import jakarta.persistence.Table;
 
 
 @Entity
-@Table(name = "Litigant")
+@Table(name = "litigant")
 public class Litigant {
     @Id
-    @Column(name = "Litigant_id", nullable = false,length=200)
+    @Column(name = "litigant_id", nullable = false,length=200)
     private int l_id;
-    @Column(name = "First_name", nullable = false,length=100)
+    @Column(name = "first_name", nullable = false,length=100)
     private String firstname;
     @Column(name = "last_name", nullable = false,length=100)
     private String lastname;
-    @Column(name = "Position", nullable = true,length=100)
+    @Column(name = "position", nullable = true,length=100)
     private String position;
-    @Column(name = "Financial_status", nullable = true,length=100)
+    @Column(name = "financial_status", nullable = true,length=100)
     private String financial_status;
-    @Column(name = "Litigant_location", nullable = false,length=200)
+    @Column(name = "litigant_location", nullable = false,length=200)
     private String litigant_location;
-    @Column(name = "Psychological_status", nullable = false,length=200)
+    @Column(name = "psychological_status", nullable = false,length=200)
     private String psychological_status;
-    @Column(name = "Role", nullable = true,length=200)
+    @Column(name = "role", nullable = true,length=200)
     private String role;
-    @Column(name = "Criminal_record", nullable = false,length=200)
+    @Column(name = "criminal_record", nullable = false,length=200)
     private String criminal_record;
     @Column(name = "contact_info", nullable = false,length=200)
     private String contact_info;
-    @Column(name = "Address", nullable = false,length=200)
+    @Column(name = "address", nullable = false,length=200)
     private String address;
-    @Column(name = "Litigaant_SSN", nullable = false,unique=true,length=100)
+    @Column(name = "litigaant_SSN", nullable = false,unique=true,length=100)
     private String lssn;
-    @Column(name = "Age", nullable = false)
+    @Column(name = "age", nullable = false)
     private int age;
     
     

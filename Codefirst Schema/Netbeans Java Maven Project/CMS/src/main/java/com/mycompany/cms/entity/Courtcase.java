@@ -11,16 +11,16 @@ import jakarta.persistence.Table;
 
 
 @Entity
-@Table(name = "Courtcase")
+@Table(name = "court_case")
 public class Courtcase {
     @Id
-    @Column(name = "CaseNumber", nullable = false)
+    @Column(name = "case_number", nullable = false)
     private int caseNumber;
-    @Column(name = "Filingdate", nullable = false)
+    @Column(name = "filing_date", nullable = false)
     private LocalDate filingdate;
-    @Column(name = "CaseType", nullable = false,length=100)
+    @Column(name = "case_type", nullable = false,length=100)
     private String caseType;
-    @Column(name = "CaseSatus", nullable = false,length=100)
+    @Column(name = "case_satus", nullable = false,length=100)
     private String caseSatus;
     public Courtcase (int num,LocalDate date,String type,String status){
         caseNumber=num;
