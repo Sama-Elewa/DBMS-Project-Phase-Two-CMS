@@ -1,4 +1,3 @@
-
 package com.mycompany.cms.entity;
 
 import jakarta.persistence.Column;
@@ -29,8 +28,8 @@ public class CaseWitness {
     @Column(name = "relationship_to_case", length = 150)
     private String relationshipToCase;
 
+    // Required by JPA
     public CaseWitness() {
-        // Required by Jakarta Persistence.
     }
 
     public CaseWitness(Courtcase courtCase, Witness witness, String relationshipToCase) {
@@ -66,13 +65,16 @@ public class CaseWitness {
     @Override
     public String toString() {
         return "CaseWitness{" +
-                "courtCase=" + (courtCase != null ? courtCase.getcnumber() : null) +
+                "caseNumber=" + (courtCase != null ? courtCase.getCaseNumber() : null) +
                 ", witnessSsn=" + (witness != null ? witness.getSsn() : null) +
                 ", relationshipToCase='" + relationshipToCase + '\'' +
                 '}';
     }
 
     public static class CaseWitnessId implements Serializable {
+
+        // These names match the association fields above.
+        // Their types match the IDs of Courtcase and Witness.
         private int courtCase;
         private String witness;
 
@@ -85,11 +87,13 @@ public class CaseWitness {
         }
 
         @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-            if (!(o instanceof CaseWitnessId that)) return false;
-            return courtCase == that.courtCase &&
-                   Objects.equals(witness, that.witness);
+        public boolean equals(Object obj) {
+            if (this == obj) return true;
+            if (!(obj instanceof CaseWitnessId)) return false;
+
+            CaseWitnessId other = (CaseWitnessId) obj;
+            return courtCase == other.courtCase
+                    && Objects.equals(witness, other.witness);
         }
 
         @Override

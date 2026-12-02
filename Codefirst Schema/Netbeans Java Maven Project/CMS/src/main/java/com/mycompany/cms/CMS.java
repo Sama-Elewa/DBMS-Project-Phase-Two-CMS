@@ -4,8 +4,12 @@ package com.mycompany.cms;
 import com.mycompany.cms.seed.CaseWitnessSeeder;
 import com.mycompany.cms.seed.CourtRoomSeeder;
 import com.mycompany.cms.seed.WitnessSeeder;
-import com.mycompany.cms.entity.Court;
 import com.mycompany.cms.seed.CourtSeeder;
+import com.mycompany.cms.seed.CaseLawyerSeeder;
+import com.mycompany.cms.seed.EmployeeSeeder;
+import com.mycompany.cms.seed.VerdictSeeder;
+
+import com.mycompany.cms.entity.Court;
 import com.mycompany.cms.service.CourtService;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
@@ -19,7 +23,7 @@ public class CMS {
     // CMS stands for Court Management System
     
     public static void main(String[] args) {
-        String applicationMode = envOrDefault("CMS_MODE", "create"); // create (default), validate, flyway(first bonus)
+        String applicationMode = envOrDefault("CMS_MODE", "flyway"); // create (default), validate, flyway(first bonus)
 
         String defaultDatabaseUrl;
 
@@ -92,6 +96,10 @@ public class CMS {
                 CourtRoomSeeder.seed(entityManager);
                 WitnessSeeder.seed(entityManager);
                 CaseWitnessSeeder.seed(entityManager);
+                CaseLawyerSeeder.seed(entityManager);
+                EmployeeSeeder.seed(entityManager);
+                VerdictSeeder.seed(entityManager);
+                
             }
 
             if (runCrudBonus) {

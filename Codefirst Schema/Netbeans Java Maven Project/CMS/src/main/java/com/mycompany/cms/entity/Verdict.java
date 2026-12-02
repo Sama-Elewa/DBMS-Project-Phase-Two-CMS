@@ -1,14 +1,12 @@
-
-
 package com.mycompany.cms.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-
 import java.time.LocalDate;
 
 @Entity
@@ -28,7 +26,7 @@ public class Verdict {
     @Column(name = "case_number", nullable = false, unique = true)
     private int caseNumber;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(
         name = "case_number",
         referencedColumnName = "case_number",
@@ -37,21 +35,17 @@ public class Verdict {
     )
     private Courtcase courtcase;
 
-    // Default constructor required by Hibernate
+    // Required by JPA
     public Verdict() {
     }
 
-    // Parameterized constructor
     public Verdict(int verdictId, LocalDate verdictDate,
                    String decision, Courtcase courtcase) {
-
         this.verdictId = verdictId;
         this.verdictDate = verdictDate;
         this.decision = decision;
         setCourtcase(courtcase);
     }
-
-    // Getters and Setters
 
     public int getVerdictId() {
         return verdictId;
@@ -91,9 +85,6 @@ public class Verdict {
 
     public void setCourtcase(Courtcase courtcase) {
         this.courtcase = courtcase;
-
-        if (courtcase != null) {
-            this.caseNumber = courtcase.getcnumber();
-        }
+        this.caseNumber = courtcase != null ? courtcase.getCaseNumber() : 0;
     }
 }

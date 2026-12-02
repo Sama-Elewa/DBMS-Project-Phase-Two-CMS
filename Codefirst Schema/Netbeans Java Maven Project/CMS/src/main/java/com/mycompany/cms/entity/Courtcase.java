@@ -1,56 +1,81 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.mycompany.cms.entity;
-import java.time.LocalDate;       //to enter date as y-m-d
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "court_case")
 public class Courtcase {
+
     @Id
     @Column(name = "case_number", nullable = false)
     private int caseNumber;
-    @Column(name = "filing_date", nullable = false)
-    private LocalDate filingdate;
-    @Column(name = "case_type", nullable = false,length=100)
+
+    @Column(name = "case_type", nullable = false, length = 100)
     private String caseType;
-    @Column(name = "case_satus", nullable = false,length=100)
-    private String caseSatus;
-    public Courtcase (int num,LocalDate date,String type,String status){
-        caseNumber=num;
-        filingdate=date;
-        caseType=type;
-        caseSatus=status;
+
+    @Column(name = "filing_date", nullable = false)
+    private LocalDate filingDate;
+
+    @Column(name = "case_status", nullable = false, length = 100)
+    private String caseStatus;
+
+    @Column(name = "court_id", nullable = false)
+    private Integer courtId;
+
+    // Required by JPA
+    public Courtcase() {
     }
-    public int getcnumber(){
+
+    public Courtcase(int caseNumber, String caseType, LocalDate filingDate,
+                     String caseStatus, Integer courtId) {
+        this.caseNumber = caseNumber;
+        this.caseType = caseType;
+        this.filingDate = filingDate;
+        this.caseStatus = caseStatus;
+        this.courtId = courtId;
+    }
+
+    public int getCaseNumber() {
         return caseNumber;
     }
-    public LocalDate getfilingdate(){
-        return filingdate;
+
+    public void setCaseNumber(int caseNumber) {
+        this.caseNumber = caseNumber;
     }
-    public String getctype(){
+
+    public String getCaseType() {
         return caseType;
     }
-    public String getcstatus(){
-        return caseSatus;
+
+    public void setCaseType(String caseType) {
+        this.caseType = caseType;
     }
-    public void setcnumber(int n){
-         caseNumber=n;
+
+    public LocalDate getFilingDate() {
+        return filingDate;
     }
-    public void setfilingdate(LocalDate ld){
-         filingdate=ld;
+
+    public void setFilingDate(LocalDate filingDate) {
+        this.filingDate = filingDate;
     }
-    public void setctype(String t){
-         caseType=t;
+
+    public String getCaseStatus() {
+        return caseStatus;
     }
-    public void setcstatus(String s){
-         caseSatus=s;
+
+    public void setCaseStatus(String caseStatus) {
+        this.caseStatus = caseStatus;
     }
-  
+
+    public Integer getCourtId() {
+        return courtId;
+    }
+
+    public void setCourtId(Integer courtId) {
+        this.courtId = courtId;
+    }
 }

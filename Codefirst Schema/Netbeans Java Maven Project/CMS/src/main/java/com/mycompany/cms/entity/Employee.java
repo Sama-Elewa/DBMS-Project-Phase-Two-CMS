@@ -1,4 +1,3 @@
-
 package com.mycompany.cms.entity;
 
 import jakarta.persistence.Column;
@@ -77,6 +76,7 @@ public class Employee {
     })
     private Department department;
 
+    // Required by JPA
     public Employee() {
     }
 
@@ -84,7 +84,6 @@ public class Employee {
                     LocalDate bdate, String sex, String address,
                     String position, BigDecimal salary, LocalDate hireDate,
                     Court court, Department department) {
-
         this.ssn = ssn;
         this.firstName = firstName;
         this.secondName = secondName;
@@ -94,7 +93,6 @@ public class Employee {
         this.position = position;
         this.salary = salary;
         this.hireDate = hireDate;
-
         setCourt(court);
         setDepartment(department);
     }
@@ -204,7 +202,8 @@ public class Employee {
         this.department = department;
 
         if (department != null) {
-            this.departmentNumber = department.getdnumber();
+            this.departmentNumber = department.getDepartmentNumber();
+            this.courtId = department.getCourtId();
         }
     }
 }
