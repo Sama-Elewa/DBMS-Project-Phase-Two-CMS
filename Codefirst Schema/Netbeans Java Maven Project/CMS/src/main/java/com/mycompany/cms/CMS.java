@@ -1,5 +1,9 @@
 package com.mycompany.cms;
 
+
+import com.mycompany.cms.seed.CaseWitnessSeeder;
+import com.mycompany.cms.seed.CourtRoomSeeder;
+import com.mycompany.cms.seed.WitnessSeeder;
 import com.mycompany.cms.entity.Court;
 import com.mycompany.cms.seed.CourtSeeder;
 import com.mycompany.cms.service.CourtService;
@@ -85,6 +89,9 @@ public class CMS {
             if ("create".equalsIgnoreCase(applicationMode)) {
                 // Seeding
                 CourtSeeder.seed(entityManager);
+                CourtRoomSeeder.seed(entityManager);
+                WitnessSeeder.seed(entityManager);
+                CaseWitnessSeeder.seed(entityManager);
             }
 
             if (runCrudBonus) {

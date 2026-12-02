@@ -1,0 +1,43 @@
+
+package com.mycompany.cms.seed;
+
+import com.mycompany.cms.entity.CaseWitness;
+import com.mycompany.cms.entity.Courtcase;
+import com.mycompany.cms.entity.Witness;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityTransaction;
+
+public final class CaseWitnessSeeder {
+
+    private CaseWitnessSeeder() {
+    }
+
+    public static void seed(EntityManager entityManager) {
+        EntityTransaction transaction = entityManager.getTransaction();
+
+        try {
+            transaction.begin();
+
+            Courtcase case1 = entityManager.find(Courtcase.class, 1);
+            Courtcase case2 = entityManager.find(Courtcase.class, 2);
+
+            Witness witness1 = entityManager.find(Witness.class, "29801011234567");
+            Witness witness2 = entityManager.find(Witness.class, "29505057654321");
+
+            if (case1 != null && witness1 != null) {
+                entityManager.persist(new CaseWitness(case1, witness1, "Eyewitness"));
+            }
+            if (case2 != null && witness2 != null) {
+                entityManager.persist(new CaseWitness(case2, witness2, "Expert Witness"));
+            }
+
+            transaction.commit();
+            System.out.println("Seeded CaseWitness records successfully.");
+        } catch (RuntimeException exception) {
+            if (transaction.isActive()) {
+                transaction.rollback();
+            }
+            throw exception;
+        }
+    }
+}

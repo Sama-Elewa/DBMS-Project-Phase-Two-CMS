@@ -1,0 +1,100 @@
+
+package com.mycompany.cms.entity;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import java.io.Serializable;
+import java.util.Objects;
+
+@Entity
+@Table(name = "case_witness")
+@IdClass(CaseWitness.CaseWitnessId.class)
+public class CaseWitness {
+
+    @Id
+    @ManyToOne
+    @JoinColumn(name = "case_number", nullable = false)
+    private Courtcase courtCase;
+
+    @Id
+    @ManyToOne
+    @JoinColumn(name = "witness_ssn", nullable = false)
+    private Witness witness;
+
+    @Column(name = "relationship_to_case", length = 150)
+    private String relationshipToCase;
+
+    public CaseWitness() {
+        // Required by Jakarta Persistence.
+    }
+
+    public CaseWitness(Courtcase courtCase, Witness witness, String relationshipToCase) {
+        this.courtCase = courtCase;
+        this.witness = witness;
+        this.relationshipToCase = relationshipToCase;
+    }
+
+    public Courtcase getCourtCase() {
+        return courtCase;
+    }
+
+    public void setCourtCase(Courtcase courtCase) {
+        this.courtCase = courtCase;
+    }
+
+    public Witness getWitness() {
+        return witness;
+    }
+
+    public void setWitness(Witness witness) {
+        this.witness = witness;
+    }
+
+    public String getRelationshipToCase() {
+        return relationshipToCase;
+    }
+
+    public void setRelationshipToCase(String relationshipToCase) {
+        this.relationshipToCase = relationshipToCase;
+    }
+
+    @Override
+    public String toString() {
+        return "CaseWitness{" +
+                "courtCase=" + (courtCase != null ? courtCase.getcnumber() : null) +
+                ", witnessSsn=" + (witness != null ? witness.getSsn() : null) +
+                ", relationshipToCase='" + relationshipToCase + '\'' +
+                '}';
+    }
+
+    public static class CaseWitnessId implements Serializable {
+        private int courtCase;
+        private String witness;
+
+        public CaseWitnessId() {
+        }
+
+        public CaseWitnessId(int courtCase, String witness) {
+            this.courtCase = courtCase;
+            this.witness = witness;
+        }
+
+        @Override
+        public boolean equals(Object o) {
+            if (this == o) return true;
+            if (!(o instanceof CaseWitnessId that)) return false;
+            return courtCase == that.courtCase &&
+                   Objects.equals(witness, that.witness);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(courtCase, witness);
+        }
+    }
+}
