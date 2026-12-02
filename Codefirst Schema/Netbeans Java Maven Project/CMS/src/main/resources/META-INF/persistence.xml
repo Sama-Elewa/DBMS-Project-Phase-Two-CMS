@@ -6,6 +6,10 @@
     <persistence-unit name="CmsPU" transaction-type="RESOURCE_LOCAL">
         <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
         <class>com.mycompany.cms.entity.Court</class>
+		<class>com.mycompany.cms.entity.CourtRoom</class>
+		<class>com.mycompany.cms.entity.Witness</class>
+		<class>com.mycompany.cms.entity.CaseWitness</class>
+		<class>com.mycompany.cms.entity.Courtcase</class>
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
             <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/cms_hibernate_demo"/>
