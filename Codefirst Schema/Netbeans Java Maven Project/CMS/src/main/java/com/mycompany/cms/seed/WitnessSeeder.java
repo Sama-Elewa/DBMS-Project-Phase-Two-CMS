@@ -17,23 +17,23 @@ public final class WitnessSeeder {
             transaction.begin();
 
             entityManager.persist(new Witness(
-                    "29801011234567",
+                    "2-980101-12-3456-7",
                     "Layla Hassan",
                     "15 Nasr Road, Cairo",
-                    "01011122334",
-                    "Clean",
-                    "Stable",
+                    "+20 101 112 2334",
+                    "None",
+                    "Moderate income",
                     "Stable",
                     "Accountant"
             ));
 
             entityManager.persist(new Witness(
-                    "29505057654321",
+                    "2-950505-76-5432-1",
                     "Karim Mahmoud",
                     "8 Dokki Street, Giza",
-                    "01122334455",
-                    "Clean",
-                    "Moderate",
+                    "+20 112 233 4455",
+                    "None",
+                    "Moderate income",
                     "Stable",
                     "Engineer"
             ));
