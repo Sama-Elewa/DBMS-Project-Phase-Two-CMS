@@ -46,7 +46,7 @@ public class Litigant {
     @Column(name = "position", length = 100)
     private String position;
 
-    // Required by JPA
+    
     public Litigant() {
     }
 
