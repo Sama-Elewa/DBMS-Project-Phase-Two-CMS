@@ -8,7 +8,7 @@ import java.time.LocalDate;
 
 @Entity
 @Table(name = "court_case")
-public class Courtcase {
+public class CourtCase {
 
     @Id
     @Column(name = "case_number", nullable = false)
@@ -27,10 +27,10 @@ public class Courtcase {
     private Integer courtId;
 
     // Required by JPA
-    public Courtcase() {
+    public CourtCase() {
     }
 
-    public Courtcase(int caseNumber, String caseType, LocalDate filingDate,
+    public CourtCase(int caseNumber, String caseType, LocalDate filingDate,
                      String caseStatus, Integer courtId) {
         this.caseNumber = caseNumber;
         this.caseType = caseType;

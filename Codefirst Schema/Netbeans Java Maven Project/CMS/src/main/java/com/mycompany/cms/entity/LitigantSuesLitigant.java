@@ -27,7 +27,7 @@ public class LitigantSuesLitigant {
 
     @ManyToOne
     @JoinColumn(name = "case_number")
-    private Courtcase courtCase;
+    private CourtCase courtCase;
 
     @Column(name = "claim_summary", length = 250)
     private String claimSummary;
@@ -36,7 +36,7 @@ public class LitigantSuesLitigant {
     }
 
     public LitigantSuesLitigant(Litigant plaintiff, Litigant defendant,
-                              Courtcase courtCase, String claimSummary) {
+                              CourtCase courtCase, String claimSummary) {
         this.plaintiff = plaintiff;
         this.defendant = defendant;
         this.courtCase = courtCase;
@@ -59,11 +59,11 @@ public class LitigantSuesLitigant {
         this.defendant = defendant;
     }
 
-    public Courtcase getCourtCase() {
+    public CourtCase getCourtCase() {
         return courtCase;
     }
 
-    public void setCourtCase(Courtcase courtCase) {
+    public void setCourtCase(CourtCase courtCase) {
         this.courtCase = courtCase;
     }
 

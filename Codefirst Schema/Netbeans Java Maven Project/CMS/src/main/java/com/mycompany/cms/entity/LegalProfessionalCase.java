@@ -18,7 +18,7 @@ public class LegalProfessionalCase {
 @Id
 @ManyToOne
 @JoinColumn(name = "case_number", nullable = false)
-private Courtcase courtCase;
+private CourtCase courtCase;
 
 @Id
 @ManyToOne
@@ -31,18 +31,18 @@ private String assignmentRole;
 public LegalProfessionalCase() {
 }
 
-public LegalProfessionalCase(Courtcase courtCase, LegalProfessional legalProfessional,
+public LegalProfessionalCase(CourtCase courtCase, LegalProfessional legalProfessional,
                              String assignmentRole) {
     this.courtCase = courtCase;
     this.legalProfessional = legalProfessional;
     this.assignmentRole = assignmentRole;
 }
 
-public Courtcase getCourtCase() {
+public CourtCase getCourtCase() {
     return courtCase;
 }
 
-public void setCourtCase(Courtcase courtCase) {
+public void setCourtCase(CourtCase courtCase) {
     this.courtCase = courtCase;
 }
 

@@ -18,7 +18,7 @@ public class CaseWitness {
     @Id
     @ManyToOne
     @JoinColumn(name = "case_number", nullable = false)
-    private Courtcase courtCase;
+    private CourtCase courtCase;
 
     @Id
     @ManyToOne
@@ -32,17 +32,17 @@ public class CaseWitness {
     public CaseWitness() {
     }
 
-    public CaseWitness(Courtcase courtCase, Witness witness, String relationshipToCase) {
+    public CaseWitness(CourtCase courtCase, Witness witness, String relationshipToCase) {
         this.courtCase = courtCase;
         this.witness = witness;
         this.relationshipToCase = relationshipToCase;
     }
 
-    public Courtcase getCourtCase() {
+    public CourtCase getCourtCase() {
         return courtCase;
     }
 
-    public void setCourtCase(Courtcase courtCase) {
+    public void setCourtCase(CourtCase courtCase) {
         this.courtCase = courtCase;
     }
 
@@ -74,7 +74,7 @@ public class CaseWitness {
     public static class CaseWitnessId implements Serializable {
 
         // These names match the association fields above.
-        // Their types match the IDs of Courtcase and Witness.
+        // Their types match the IDs of CourtCase and Witness.
         private int courtCase;
         private String witness;
 

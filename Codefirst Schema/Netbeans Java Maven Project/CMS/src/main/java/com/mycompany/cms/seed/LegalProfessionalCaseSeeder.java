@@ -1,6 +1,6 @@
 package com.mycompany.cms.seed;
 
-import com.mycompany.cms.entity.Courtcase;
+import com.mycompany.cms.entity.CourtCase;
 import com.mycompany.cms.entity.LegalProfessional;
 import com.mycompany.cms.entity.LegalProfessionalCase;
 import jakarta.persistence.EntityManager;
@@ -17,7 +17,7 @@ public static void seed(EntityManager entityManager) {
     try {
         transaction.begin();
 
-        Courtcase case1 = entityManager.find(Courtcase.class, 1);
+        CourtCase case1 = entityManager.find(CourtCase.class, 1);
         LegalProfessional prof1 = entityManager.find(LegalProfessional.class, 1);
 
         if (case1 != null && prof1 != null) {

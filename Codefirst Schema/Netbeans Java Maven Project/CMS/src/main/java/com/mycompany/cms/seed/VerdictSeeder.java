@@ -1,6 +1,6 @@
 package com.mycompany.cms.seed;
 
-import com.mycompany.cms.entity.Courtcase;
+import com.mycompany.cms.entity.CourtCase;
 import com.mycompany.cms.entity.Verdict;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
@@ -18,8 +18,8 @@ public final class VerdictSeeder {
         try {
             transaction.begin();
 
-            Courtcase case101 = entityManager.find(Courtcase.class, 101);
-            Courtcase case201 = entityManager.find(Courtcase.class, 201);
+            CourtCase case101 = entityManager.find(CourtCase.class, 101);
+            CourtCase case201 = entityManager.find(CourtCase.class, 201);
 
             if (case101 != null && entityManager.find(Verdict.class, 1) == null) {
                 Verdict verdict1 = new Verdict();
@@ -28,7 +28,7 @@ public final class VerdictSeeder {
                 verdict1.setDecision(
                     "Civil claim dismissed due to insufficient evidence"
                 );
-                verdict1.setCourtcase(case101);
+                verdict1.setCourtCase(case101);
 
                 entityManager.persist(verdict1);
             }
@@ -40,7 +40,7 @@ public final class VerdictSeeder {
                 verdict2.setDecision(
                     "Appeal rejected; original judgment upheld"
                 );
-                verdict2.setCourtcase(case201);
+                verdict2.setCourtCase(case201);
 
                 entityManager.persist(verdict2);
             }

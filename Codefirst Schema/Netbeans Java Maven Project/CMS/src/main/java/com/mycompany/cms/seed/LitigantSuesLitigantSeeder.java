@@ -1,6 +1,6 @@
 package com.mycompany.cms.seed;
 
-import com.mycompany.cms.entity.Courtcase;
+import com.mycompany.cms.entity.CourtCase;
 import com.mycompany.cms.entity.Litigant;
 import com.mycompany.cms.entity.LitigantSuesLitigant;
 import jakarta.persistence.EntityManager;
@@ -19,7 +19,7 @@ public final class LitigantSuesLitigantSeeder {
 
             Litigant plaintiff = entityManager.find(Litigant.class, 1);
             Litigant defendant = entityManager.find(Litigant.class, 2);
-            Courtcase case1 = entityManager.find(Courtcase.class, 1);
+            CourtCase case1 = entityManager.find(CourtCase.class, 1);
 
             if (plaintiff != null && defendant != null) {
                 entityManager.persist(new LitigantSuesLitigant(

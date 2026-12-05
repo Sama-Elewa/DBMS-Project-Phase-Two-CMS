@@ -9,13 +9,20 @@
 		<class>com.mycompany.cms.entity.CourtRoom</class>
 		<class>com.mycompany.cms.entity.Witness</class>
 		<class>com.mycompany.cms.entity.CaseWitness</class>
-		<class>com.mycompany.cms.entity.Courtcase</class>
 		<class>com.mycompany.cms.entity.CaseLawyer</class>
 		<class>com.mycompany.cms.entity.Employee</class>
 		<class>com.mycompany.cms.entity.Verdict</class>
 		<class>com.mycompany.cms.entity.Department</class>
-		<class>com.mycompany.cms.entity.Courtcase</class>
+		<class>com.mycompany.cms.entity.CourtCase</class>
+		<class>com.mycompany.cms.entity.Department</class>
 		<class>com.mycompany.cms.entity.Litigant</class>
+		<class>com.mycompany.cms.entity.Department</class>
+		<class>com.mycompany.cms.entity.Hearing</class>
+		<class>com.mycompany.cms.entity.LegalProfessional</class>
+		<class>com.mycompany.cms.entity.LegalProfessionalCase</class>
+		<class>com.mycompany.cms.entity.Lawyer</class>
+		<class>com.mycompany.cms.entity.LawyerLitigant</class>
+		<class>com.mycompany.cms.entity.LitigantSuesLitigant</class>
         <properties>
             <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
             <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/cms_hibernate_demo"/>

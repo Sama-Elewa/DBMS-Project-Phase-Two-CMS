@@ -8,6 +8,15 @@ import com.mycompany.cms.seed.CourtSeeder;
 import com.mycompany.cms.seed.CaseLawyerSeeder;
 import com.mycompany.cms.seed.EmployeeSeeder;
 import com.mycompany.cms.seed.VerdictSeeder;
+import com.mycompany.cms.seed.CourtCaseSeeder;
+import com.mycompany.cms.seed.LitigantSeeder;
+import com.mycompany.cms.seed.DepartmentSeeder;
+import com.mycompany.cms.seed.HearingSeeder;
+import com.mycompany.cms.seed.LegalProfessionalSeeder;
+import com.mycompany.cms.seed.LegalProfessionalCaseSeeder;
+import com.mycompany.cms.seed.LawyerSeeder;
+import com.mycompany.cms.seed.LawyerLitigantSeeder;
+import com.mycompany.cms.seed.LitigantSuesLitigantSeeder;
 
 import com.mycompany.cms.entity.Court;
 import com.mycompany.cms.service.CourtService;
@@ -23,7 +32,7 @@ public class CMS {
     // CMS stands for Court Management System
     
     public static void main(String[] args) {
-        String applicationMode = envOrDefault("CMS_MODE", "flyway"); // create (default), validate, flyway(first bonus)
+        String applicationMode = envOrDefault("CMS_MODE", "create"); // create (default), validate, flyway(first bonus)
 
         String defaultDatabaseUrl;
 
@@ -43,7 +52,7 @@ public class CMS {
         }
 
         boolean runCrudBonus = Boolean.parseBoolean( // for testing the second bonus, false by default
-                envOrDefault("CMS_RUN_CRUD_BONUS", "false") // true (bonus) or false (no bonus)
+                envOrDefault("CMS_RUN_CRUD_BONUS", "true") // true (bonus) or false (no bonus)
         );
 
         String schemaMode;
@@ -97,9 +106,18 @@ public class CMS {
                 WitnessSeeder.seed(entityManager);
                 CaseWitnessSeeder.seed(entityManager);
                 CaseLawyerSeeder.seed(entityManager);
+                DepartmentSeeder.seed(entityManager);
                 EmployeeSeeder.seed(entityManager);
                 VerdictSeeder.seed(entityManager);
-                
+                CourtCaseSeeder.seed(entityManager);
+                LitigantSeeder.seed(entityManager);
+                HearingSeeder.seed(entityManager);
+                LegalProfessionalSeeder.seed(entityManager);
+                LegalProfessionalCaseSeeder.seed(entityManager);
+                LawyerSeeder.seed(entityManager);
+                LawyerLitigantSeeder.seed(entityManager);
+                LitigantSuesLitigantSeeder.seed(entityManager);
+				
             }
 
             if (runCrudBonus) {

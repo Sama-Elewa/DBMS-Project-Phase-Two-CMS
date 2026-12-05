@@ -33,18 +33,18 @@ public class Verdict {
         insertable = false,
         updatable = false
     )
-    private Courtcase courtcase;
+    private CourtCase courtcase;
 
     // Required by JPA
     public Verdict() {
     }
 
     public Verdict(int verdictId, LocalDate verdictDate,
-                   String decision, Courtcase courtcase) {
+                   String decision, CourtCase courtcase) {
         this.verdictId = verdictId;
         this.verdictDate = verdictDate;
         this.decision = decision;
-        setCourtcase(courtcase);
+        setCourtCase(courtcase);
     }
 
     public int getVerdictId() {
@@ -79,11 +79,11 @@ public class Verdict {
         this.caseNumber = caseNumber;
     }
 
-    public Courtcase getCourtcase() {
+    public CourtCase getCourtCase() {
         return courtcase;
     }
 
-    public void setCourtcase(Courtcase courtcase) {
+    public void setCourtCase(CourtCase courtcase) {
         this.courtcase = courtcase;
         this.caseNumber = courtcase != null ? courtcase.getCaseNumber() : 0;
     }
