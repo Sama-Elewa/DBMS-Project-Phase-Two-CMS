@@ -10,7 +10,7 @@ import jakarta.persistence.Table;
 public class LegalProfessional {
 
     @Id
-    @Column(name = "legal_professional_id", nullable = false)
+    @Column(name = "legalprofessional_id", nullable = false)
     private Integer legalprofessionalId;
 
     @Column(name = "first_name", nullable = false, length = 100)
@@ -19,7 +19,7 @@ public class LegalProfessional {
     @Column(name = "second_name", nullable = false, length = 100)
     private String secondName;
 
-    @Column(name = "position", nullable = false, length = 60)
+    @Column(name = "position", length = 100)
     private String position;
 
     @Column(name = "office_number", length = 30)

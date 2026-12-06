@@ -107,10 +107,17 @@ public final class EmployeeSeeder {
 
         Court court = entityManager.find(Court.class, courtId);
 
+        if (court == null) {
+            System.out.println(
+                "Skipped employee " + ssn + ": court " + courtId + " was not found."
+            );
+            return;
+        }
+
         Department department = entityManager.createQuery(
                 "SELECT d FROM Department d " +
-                "WHERE d.court.courtId = :courtId " +
-                "AND d.departmentNumber = :departmentNumber",
+                "WHERE d.id.courtId = :courtId " +
+                "AND d.id.departmentNumber = :departmentNumber",
                 Department.class
             )
             .setParameter("courtId", courtId)
@@ -119,10 +126,11 @@ public final class EmployeeSeeder {
             .findFirst()
             .orElse(null);
 
-        if (court == null || department == null) {
+        if (department == null) {
             System.out.println(
-                "Skipped employee " + ssn + ": court " + courtId +
-                " or department " + departmentNumber + " was not found."
+                "Skipped employee " + ssn +
+                ": department " + departmentNumber +
+                " for court " + courtId + " was not found."
             );
             return;
         }

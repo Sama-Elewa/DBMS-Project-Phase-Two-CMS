@@ -103,18 +103,19 @@ public class CMS {
                 // Seeding
                 CourtSeeder.seed(entityManager);
                 CourtRoomSeeder.seed(entityManager);
-                WitnessSeeder.seed(entityManager);
-                CaseWitnessSeeder.seed(entityManager);
-                CaseLawyerSeeder.seed(entityManager);
                 DepartmentSeeder.seed(entityManager);
+                CourtCaseSeeder.seed(entityManager);
+                WitnessSeeder.seed(entityManager);
+                LawyerSeeder.seed(entityManager);
+                LitigantSeeder.seed(entityManager);
+                LegalProfessionalSeeder.seed(entityManager);
+
                 EmployeeSeeder.seed(entityManager);
                 VerdictSeeder.seed(entityManager);
-                CourtCaseSeeder.seed(entityManager);
-                LitigantSeeder.seed(entityManager);
                 HearingSeeder.seed(entityManager);
-                LegalProfessionalSeeder.seed(entityManager);
+                CaseWitnessSeeder.seed(entityManager);
+                CaseLawyerSeeder.seed(entityManager);
                 LegalProfessionalCaseSeeder.seed(entityManager);
-                LawyerSeeder.seed(entityManager);
                 LawyerLitigantSeeder.seed(entityManager);
                 LitigantSuesLitigantSeeder.seed(entityManager);
 				
