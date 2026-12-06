@@ -32,7 +32,7 @@ public class CMS {
     // CMS stands for Court Management System
     
     public static void main(String[] args) {
-        String applicationMode = envOrDefault("CMS_MODE", "flyway"); // create (default), validate, flyway(first bonus)
+        String applicationMode = envOrDefault("CMS_MODE", "create"); // create (default), validate, flyway(first bonus)
 
         String defaultDatabaseUrl;
 
