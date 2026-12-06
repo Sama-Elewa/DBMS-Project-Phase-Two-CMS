@@ -44,13 +44,7 @@ public class Employee {
     @Column(name = "hire_date", nullable = false)
     private LocalDate hireDate;
 
-    @Column(name = "court_id", nullable = false)
-    private Integer courtId;
-
-    @Column(name = "department_number", nullable = false)
-    private Integer departmentNumber;
-
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(
         name = "court_id",
         referencedColumnName = "court_id",
@@ -59,24 +53,19 @@ public class Employee {
     )
     private Court court;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumns({
         @JoinColumn(
             name = "court_id",
-            referencedColumnName = "court_id",
-            insertable = false,
-            updatable = false
+            referencedColumnName = "court_id"
         ),
         @JoinColumn(
             name = "department_number",
-            referencedColumnName = "department_number",
-            insertable = false,
-            updatable = false
+            referencedColumnName = "department_number"
         )
     })
     private Department department;
 
-    // Required by JPA
     public Employee() {
     }
 
@@ -93,8 +82,8 @@ public class Employee {
         this.position = position;
         this.salary = salary;
         this.hireDate = hireDate;
-        setCourt(court);
-        setDepartment(department);
+        this.court = court;
+        this.department = department;
     }
 
     public String getSsn() {
@@ -169,29 +158,12 @@ public class Employee {
         this.hireDate = hireDate;
     }
 
-    public Integer getCourtId() {
-        return courtId;
-    }
-
-    public void setCourtId(Integer courtId) {
-        this.courtId = courtId;
-    }
-
-    public Integer getDepartmentNumber() {
-        return departmentNumber;
-    }
-
-    public void setDepartmentNumber(Integer departmentNumber) {
-        this.departmentNumber = departmentNumber;
-    }
-
     public Court getCourt() {
         return court;
     }
 
     public void setCourt(Court court) {
         this.court = court;
-        this.courtId = court != null ? court.getCourtId() : null;
     }
 
     public Department getDepartment() {
@@ -200,10 +172,5 @@ public class Employee {
 
     public void setDepartment(Department department) {
         this.department = department;
-
-        if (department != null) {
-            this.departmentNumber = department.getDepartmentNumber();
-            this.courtId = department.getCourtId();
-        }
     }
 }

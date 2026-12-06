@@ -1,6 +1,8 @@
 package com.mycompany.cms.seed;
 
 import com.mycompany.cms.entity.CaseLawyer;
+import com.mycompany.cms.entity.CourtCase;
+import com.mycompany.cms.entity.Lawyer;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 
@@ -22,7 +24,6 @@ public final class CaseLawyerSeeder {
             System.out.println(
                 "Case-Lawyer relationships seeded successfully."
             );
-
         } catch (RuntimeException exception) {
             if (transaction.isActive()) {
                 transaction.rollback();
@@ -36,14 +37,27 @@ public final class CaseLawyerSeeder {
         int caseNumber,
         String licenseNumber
     ) {
+        CourtCase courtCase =
+            entityManager.find(CourtCase.class, caseNumber);
+        Lawyer lawyer =
+            entityManager.find(Lawyer.class, licenseNumber);
+
+        if (courtCase == null) {
+            throw new IllegalStateException(
+                "CourtCase not found: " + caseNumber
+            );
+        }
+        if (lawyer == null) {
+            throw new IllegalStateException(
+                "Lawyer not found: " + licenseNumber
+            );
+        }
+
         CaseLawyer.CaseLawyerId id =
             new CaseLawyer.CaseLawyerId(caseNumber, licenseNumber);
 
         if (entityManager.find(CaseLawyer.class, id) == null) {
-            CaseLawyer caseLawyer =
-                new CaseLawyer(caseNumber, licenseNumber);
-
-            entityManager.persist(caseLawyer);
+            entityManager.persist(new CaseLawyer(courtCase, lawyer));
         }
     }
 }
