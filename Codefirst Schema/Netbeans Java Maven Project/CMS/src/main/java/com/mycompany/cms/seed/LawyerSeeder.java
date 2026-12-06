@@ -16,19 +16,21 @@ public final class LawyerSeeder {
             transaction.begin();
 
             entityManager.persist(new Lawyer(
-                    "LAW-5001",
-                    "Hossam El-Din Adel",
-                    "01099887766",
-                    "hossam.adel@lawfirm.eg",
-                    "Civil Law"
+                    "EG-LAW-814",
+                    "Salma",
+                    "Farouk",
+                    "+20 115 555 9737",
+                    "3 El Obour St., Luxor",
+                    "Civil Litigation"
             ));
 
             entityManager.persist(new Lawyer(
-                    "LAW-5002",
-                    "Mona Ibrahim",
-                    "01233445566",
-                    "mona.ibrahim@lawfirm.eg",
-                    "Commercial Law"
+                    "EG-LAW-927",
+                    "Tarek",
+                    "Fawzy",
+                    "+20 125 557 5295",
+                    "22 El Galaa St., Ismailia",
+                    "Criminal Law"
             ));
 
             transaction.commit();

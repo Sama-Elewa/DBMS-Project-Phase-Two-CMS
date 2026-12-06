@@ -1,12 +1,12 @@
 package com.mycompany.cms.entity;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.IdClass;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+
 import java.io.Serializable;
 import java.util.Objects;
 
@@ -29,18 +29,14 @@ public class LitigantSuesLitigant {
     @JoinColumn(name = "case_number")
     private CourtCase courtCase;
 
-    @Column(name = "claim_summary", length = 250)
-    private String claimSummary;
-
     public LitigantSuesLitigant() {
     }
 
     public LitigantSuesLitigant(Litigant plaintiff, Litigant defendant,
-                              CourtCase courtCase, String claimSummary) {
+                                CourtCase courtCase) {
         this.plaintiff = plaintiff;
         this.defendant = defendant;
         this.courtCase = courtCase;
-        this.claimSummary = claimSummary;
     }
 
     public Litigant getPlaintiff() {
@@ -67,41 +63,29 @@ public class LitigantSuesLitigant {
         this.courtCase = courtCase;
     }
 
-    public String getClaimSummary() {
-        return claimSummary;
-    }
-
-    public void setClaimSummary(String claimSummary) {
-        this.claimSummary = claimSummary;
-    }
-
-    @Override
-    public String toString() {
-        return "LitigantSuesLitigant{" +
-                "plaintiff=" + plaintiff +
-                ", defendant=" + defendant +
-                ", caseNumber=" + (courtCase != null ? courtCase.getCaseNumber() : null) +
-                '}';
-    }
-
     public static class LitigantSuesLitigantId implements Serializable {
-        private int plaintiff;
-        private int defendant;
+
+        private Integer plaintiff;
+        private Integer defendant;
 
         public LitigantSuesLitigantId() {
         }
 
-        public LitigantSuesLitigantId(int plaintiff, int defendant) {
+        public LitigantSuesLitigantId(Integer plaintiff, Integer defendant) {
             this.plaintiff = plaintiff;
             this.defendant = defendant;
         }
 
         @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-            if (!(o instanceof LitigantSuesLitigantId that)) return false;
-            return plaintiff == that.plaintiff &&
-                   defendant == that.defendant;
+        public boolean equals(Object object) {
+            if (this == object) {
+                return true;
+            }
+            if (!(object instanceof LitigantSuesLitigantId that)) {
+                return false;
+            }
+            return Objects.equals(plaintiff, that.plaintiff)
+                    && Objects.equals(defendant, that.defendant);
         }
 
         @Override

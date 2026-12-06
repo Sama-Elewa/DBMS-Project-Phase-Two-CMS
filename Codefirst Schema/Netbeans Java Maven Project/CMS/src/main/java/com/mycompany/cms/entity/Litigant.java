@@ -11,94 +11,85 @@ public class Litigant {
 
     @Id
     @Column(name = "litigant_id", nullable = false)
-    private int l_id;
+    private Integer litigantId;
 
     @Column(name = "first_name", nullable = false, length = 100)
-    private String firstname;
+    private String firstName;
 
     @Column(name = "last_name", nullable = false, length = 100)
-    private String lastname;
+    private String lastName;
 
     @Column(name = "role", length = 200)
     private String role;
 
     @Column(name = "contact_info", nullable = false, length = 200)
-    private String contact_info;
+    private String contactInfo;
 
     @Column(name = "address", nullable = false, length = 200)
     private String address;
 
     @Column(name = "age", nullable = false)
-    private int age;
+    private Integer age;
 
     @Column(name = "ssn", nullable = false, unique = true, length = 100)
-    private String lssn;
+    private String ssn;
 
     @Column(name = "criminal_record", nullable = false, length = 200)
-    private String criminal_record;
+    private String criminalRecord;
 
     @Column(name = "financial_status", length = 100)
-    private String financial_status;
+    private String financialStatus;
 
     @Column(name = "psychological_status", nullable = false, length = 200)
-    private String psychological_status;
+    private String psychologicalStatus;
 
     @Column(name = "position", length = 100)
     private String position;
 
-    
     public Litigant() {
     }
 
-    public Litigant(
-            int id,
-            String firstname,
-            String lastname,
-            String role,
-            String contactInfo,
-            String address,
-            int age,
-            String ssn,
-            String criminalRecord,
-            String financialStatus,
-            String psychologicalStatus,
-            String position) {
-        this.l_id = id;
-        this.firstname = firstname;
-        this.lastname = lastname;
+    public Litigant(Integer litigantId, String firstName, String lastName,
+                    String role, String contactInfo, String address,
+                    Integer age, String ssn, String criminalRecord,
+                    String financialStatus, String psychologicalStatus,
+                    String position) {
+        this.litigantId = litigantId;
+        this.firstName = firstName;
+        this.lastName = lastName;
         this.role = role;
-        this.contact_info = contactInfo;
+        this.contactInfo = contactInfo;
         this.address = address;
         this.age = age;
-        this.lssn = ssn;
-        this.criminal_record = criminalRecord;
-        this.financial_status = financialStatus;
-        this.psychological_status = psychologicalStatus;
+        this.ssn = ssn;
+        this.criminalRecord = criminalRecord;
+        this.financialStatus = financialStatus;
+        this.psychologicalStatus = psychologicalStatus;
         this.position = position;
     }
 
-    public int getId() {
-        return l_id;
+    public Integer getLitigantId() {
+        return litigantId;
     }
 
-    public void setId(int id) {
-        this.l_id = id;
+    public void setLitigantId(Integer litigantId) {
+        this.litigantId = litigantId;
     }
 
-    public String getFirstname() {
-        return firstname;
+    public String getFirstName() {
+        return firstName;
     }
 
-    public void setFirstname(String firstname) {
-        this.firstname = firstname;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
 
-    public String getLastname() {
-        return lastname;
+    public String getLastName() {
+        return lastName;
     }
 
-    public void setLastname(String lastname) {
-        this.lastname = lastname;
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
 
     public String getRole() {
@@ -110,11 +101,11 @@ public class Litigant {
     }
 
     public String getContactInfo() {
-        return contact_info;
+        return contactInfo;
     }
 
     public void setContactInfo(String contactInfo) {
-        this.contact_info = contactInfo;
+        this.contactInfo = contactInfo;
     }
 
     public String getAddress() {
@@ -125,44 +116,44 @@ public class Litigant {
         this.address = address;
     }
 
-    public int getAge() {
+    public Integer getAge() {
         return age;
     }
 
-    public void setAge(int age) {
+    public void setAge(Integer age) {
         this.age = age;
     }
 
     public String getSsn() {
-        return lssn;
+        return ssn;
     }
 
     public void setSsn(String ssn) {
-        this.lssn = ssn;
+        this.ssn = ssn;
     }
 
     public String getCriminalRecord() {
-        return criminal_record;
+        return criminalRecord;
     }
 
     public void setCriminalRecord(String criminalRecord) {
-        this.criminal_record = criminalRecord;
+        this.criminalRecord = criminalRecord;
     }
 
     public String getFinancialStatus() {
-        return financial_status;
+        return financialStatus;
     }
 
     public void setFinancialStatus(String financialStatus) {
-        this.financial_status = financialStatus;
+        this.financialStatus = financialStatus;
     }
 
     public String getPsychologicalStatus() {
-        return psychological_status;
+        return psychologicalStatus;
     }
 
     public void setPsychologicalStatus(String psychologicalStatus) {
-        this.psychological_status = psychologicalStatus;
+        this.psychologicalStatus = psychologicalStatus;
     }
 
     public String getPosition() {

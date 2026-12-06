@@ -2,8 +2,6 @@ package com.mycompany.cms.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -11,92 +9,83 @@ import jakarta.persistence.Table;
 @Table(name = "legal_professional")
 public class LegalProfessional {
 
-@Id
-@GeneratedValue(strategy = GenerationType.IDENTITY)
-@Column(name = "professional_id")
-private Integer professionalId;
+    @Id
+    @Column(name = "legal_professional_id", nullable = false)
+    private Integer legalprofessionalId;
 
-@Column(name = "full_name", nullable = false, length = 120)
-private String fullName;
+    @Column(name = "first_name", nullable = false, length = 100)
+    private String firstName;
 
-@Column(name = "role", nullable = false, length = 60)
-private String role;
+    @Column(name = "second_name", nullable = false, length = 100)
+    private String secondName;
 
-@Column(name = "license_number", length = 60)
-private String licenseNumber;
+    @Column(name = "position", nullable = false, length = 60)
+    private String position;
 
-@Column(name = "phone", length = 30)
-private String phone;
+    @Column(name = "office_number", length = 30)
+    private String officeNumber;
 
-@Column(name = "email", length = 100)
-private String email;
+    public LegalProfessional() {
+    }
 
-public LegalProfessional() {
-}
+    public LegalProfessional(Integer legalprofessionalId, String firstName,
+                             String secondName, String position,
+                             String officeNumber) {
+        this.legalprofessionalId = legalprofessionalId;
+        this.firstName = firstName;
+        this.secondName = secondName;
+        this.position = position;
+        this.officeNumber = officeNumber;
+    }
 
-public LegalProfessional(String fullName, String role, String licenseNumber,
-                         String phone, String email) {
-    this.fullName = fullName;
-    this.role = role;
-    this.licenseNumber = licenseNumber;
-    this.phone = phone;
-    this.email = email;
-}
+    public Integer getLegalprofessionalId() {
+        return legalprofessionalId;
+    }
 
-public Integer getProfessionalId() {
-    return professionalId;
-}
+    public void setLegalprofessionalId(Integer legalprofessionalId) {
+        this.legalprofessionalId = legalprofessionalId;
+    }
 
-public void setProfessionalId(Integer professionalId) {
-    this.professionalId = professionalId;
-}
+    public String getFirstName() {
+        return firstName;
+    }
 
-public String getFullName() {
-    return fullName;
-}
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
 
-public void setFullName(String fullName) {
-    this.fullName = fullName;
-}
+    public String getSecondName() {
+        return secondName;
+    }
 
-public String getRole() {
-    return role;
-}
+    public void setSecondName(String secondName) {
+        this.secondName = secondName;
+    }
 
-public void setRole(String role) {
-    this.role = role;
-}
+    public String getPosition() {
+        return position;
+    }
 
-public String getLicenseNumber() {
-    return licenseNumber;
-}
+    public void setPosition(String position) {
+        this.position = position;
+    }
 
-public void setLicenseNumber(String licenseNumber) {
-    this.licenseNumber = licenseNumber;
-}
+    public String getOfficeNumber() {
+        return officeNumber;
+    }
 
-public String getPhone() {
-    return phone;
-}
+    public void setOfficeNumber(String officeNumber) {
+        this.officeNumber = officeNumber;
+    }
 
-public void setPhone(String phone) {
-    this.phone = phone;
-}
-
-public String getEmail() {
-    return email;
-}
-
-public void setEmail(String email) {
-    this.email = email;
-}
-
-@Override
-public String toString() {
-    return "LegalProfessional{" +
-            "professionalId=" + professionalId +
-            ", fullName='" + fullName + '\'' +
-            ", role='" + role + '\'' +
-            '}';
-}
+    @Override
+    public String toString() {
+        return "LegalProfessional{" +
+                "legalprofessionalId=" + legalprofessionalId +
+                ", firstName='" + firstName + '\'' +
+                ", secondName='" + secondName + '\'' +
+                ", position='" + position + '\'' +
+                ", officeNumber='" + officeNumber + '\'' +
+                '}';
+    }
 }
