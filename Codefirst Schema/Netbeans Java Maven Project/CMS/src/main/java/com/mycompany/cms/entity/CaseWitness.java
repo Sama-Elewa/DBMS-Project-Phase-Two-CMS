@@ -28,11 +28,11 @@ public class CaseWitness {
     @Column(name = "relationship_to_case", length = 150)
     private String relationshipToCase;
 
-    // Required by JPA
     public CaseWitness() {
     }
 
-    public CaseWitness(CourtCase courtCase, Witness witness, String relationshipToCase) {
+    public CaseWitness(CourtCase courtCase, Witness witness,
+                       String relationshipToCase) {
         this.courtCase = courtCase;
         this.witness = witness;
         this.relationshipToCase = relationshipToCase;
@@ -62,38 +62,29 @@ public class CaseWitness {
         this.relationshipToCase = relationshipToCase;
     }
 
-    @Override
-    public String toString() {
-        return "CaseWitness{" +
-                "caseNumber=" + (courtCase != null ? courtCase.getCaseNumber() : null) +
-                ", witnessSsn=" + (witness != null ? witness.getSsn() : null) +
-                ", relationshipToCase='" + relationshipToCase + '\'' +
-                '}';
-    }
-
     public static class CaseWitnessId implements Serializable {
 
-        // These names match the association fields above.
-        // Their types match the IDs of CourtCase and Witness.
-        private int courtCase;
+        private Integer courtCase;
         private String witness;
 
         public CaseWitnessId() {
         }
 
-        public CaseWitnessId(int courtCase, String witness) {
+        public CaseWitnessId(Integer courtCase, String witness) {
             this.courtCase = courtCase;
             this.witness = witness;
         }
 
         @Override
-        public boolean equals(Object obj) {
-            if (this == obj) return true;
-            if (!(obj instanceof CaseWitnessId)) return false;
-
-            CaseWitnessId other = (CaseWitnessId) obj;
-            return courtCase == other.courtCase
-                    && Objects.equals(witness, other.witness);
+        public boolean equals(Object object) {
+            if (this == object) {
+                return true;
+            }
+            if (!(object instanceof CaseWitnessId that)) {
+                return false;
+            }
+            return Objects.equals(courtCase, that.courtCase)
+                    && Objects.equals(witness, that.witness);
         }
 
         @Override
