@@ -1,6 +1,5 @@
 package com.mycompany.cms.entity;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.IdClass;
@@ -15,85 +14,83 @@ import java.util.Objects;
 @IdClass(LegalProfessionalCase.LegalProfessionalCaseId.class)
 public class LegalProfessionalCase {
 
-@Id
-@ManyToOne
-@JoinColumn(name = "case_number", nullable = false)
-private CourtCase courtCase;
+    @Id
+    @ManyToOne(optional = false)
+    @JoinColumn(
+        name = "legalprofessional_id",
+        referencedColumnName = "legalprofessional_id",
+        nullable = false
+    )
+    private LegalProfessional legalProfessional;
 
-@Id
-@ManyToOne
-@JoinColumn(name = "professional_id", nullable = false)
-private LegalProfessional legalProfessional;
+    @Id
+    @ManyToOne(optional = false)
+    @JoinColumn(
+        name = "case_number",
+        referencedColumnName = "case_number",
+        nullable = false
+    )
+    private CourtCase courtCase;
 
-@Column(name = "assignment_role", length = 80)
-private String assignmentRole;
-
-public LegalProfessionalCase() {
-}
-
-public LegalProfessionalCase(CourtCase courtCase, LegalProfessional legalProfessional,
-                             String assignmentRole) {
-    this.courtCase = courtCase;
-    this.legalProfessional = legalProfessional;
-    this.assignmentRole = assignmentRole;
-}
-
-public CourtCase getCourtCase() {
-    return courtCase;
-}
-
-public void setCourtCase(CourtCase courtCase) {
-    this.courtCase = courtCase;
-}
-
-public LegalProfessional getLegalProfessional() {
-    return legalProfessional;
-}
-
-public void setLegalProfessional(LegalProfessional legalProfessional) {
-    this.legalProfessional = legalProfessional;
-}
-
-public String getAssignmentRole() {
-    return assignmentRole;
-}
-
-public void setAssignmentRole(String assignmentRole) {
-    this.assignmentRole = assignmentRole;
-}
-
-@Override
-public String toString() {
-    return "LegalProfessionalCase{" +
-            "caseNumber=" + (courtCase != null ? courtCase.getCaseNumber() : null) +
-            ", professionalId=" + (legalProfessional != null ? legalProfessional.getProfessionalId() : null) +
-            ", assignmentRole='" + assignmentRole + '\'' +
-            '}';
-}
-
-public static class LegalProfessionalCaseId implements Serializable {
-    private int courtCase;
-    private int legalProfessional;
-
-    public LegalProfessionalCaseId() {
+    public LegalProfessionalCase() {
     }
 
-    public LegalProfessionalCaseId(int courtCase, int legalProfessional) {
+    public LegalProfessionalCase(
+            LegalProfessional legalProfessional,
+            CourtCase courtCase) {
+        this.legalProfessional = legalProfessional;
         this.courtCase = courtCase;
+    }
+
+    public LegalProfessional getLegalProfessional() {
+        return legalProfessional;
+    }
+
+    public void setLegalProfessional(LegalProfessional legalProfessional) {
         this.legalProfessional = legalProfessional;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof LegalProfessionalCaseId that)) return false;
-        return courtCase == that.courtCase &&
-               legalProfessional == that.legalProfessional;
+    public CourtCase getCourtCase() {
+        return courtCase;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(courtCase, legalProfessional);
+    public void setCourtCase(CourtCase courtCase) {
+        this.courtCase = courtCase;
     }
-}
+
+    public static class LegalProfessionalCaseId implements Serializable {
+
+        private static final long serialVersionUID = 1L;
+
+        private Integer legalProfessional;
+        private Integer courtCase;
+
+        public LegalProfessionalCaseId() {
+        }
+
+        public LegalProfessionalCaseId(
+                Integer legalProfessional,
+                Integer courtCase) {
+            this.legalProfessional = legalProfessional;
+            this.courtCase = courtCase;
+        }
+
+        @Override
+        public boolean equals(Object object) {
+            if (this == object) {
+                return true;
+            }
+            if (!(object instanceof LegalProfessionalCaseId)) {
+                return false;
+            }
+            LegalProfessionalCaseId that = (LegalProfessionalCaseId) object;
+            return Objects.equals(legalProfessional, that.legalProfessional)
+                    && Objects.equals(courtCase, that.courtCase);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(legalProfessional, courtCase);
+        }
+    }
 }

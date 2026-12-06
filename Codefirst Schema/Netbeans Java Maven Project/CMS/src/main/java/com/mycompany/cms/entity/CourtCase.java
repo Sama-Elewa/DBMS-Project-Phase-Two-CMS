@@ -5,6 +5,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.time.LocalDate;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 @Entity
 @Table(name = "court_case")
@@ -12,7 +14,7 @@ public class CourtCase {
 
     @Id
     @Column(name = "case_number", nullable = false)
-    private int caseNumber;
+    private Integer caseNumber;
 
     @Column(name = "case_type", nullable = false, length = 100)
     private String caseType;
@@ -20,30 +22,31 @@ public class CourtCase {
     @Column(name = "filing_date", nullable = false)
     private LocalDate filingDate;
 
-    @Column(name = "case_status", nullable = false, length = 100)
+    @Column(name = "case_status", nullable = false, length = 50)
     private String caseStatus;
 
-    @Column(name = "court_id", nullable = false)
-    private Integer courtId;
+    @ManyToOne
+    @JoinColumn(name = "court_id", nullable = false)
+    private Court court;
 
     // Required by JPA
     public CourtCase() {
     }
 
-    public CourtCase(int caseNumber, String caseType, LocalDate filingDate,
-                     String caseStatus, Integer courtId) {
+    public CourtCase(Integer caseNumber, String caseType, LocalDate filingDate,
+                     String caseStatus, Court court) {
         this.caseNumber = caseNumber;
         this.caseType = caseType;
         this.filingDate = filingDate;
         this.caseStatus = caseStatus;
-        this.courtId = courtId;
+        this.court = court;
     }
 
-    public int getCaseNumber() {
+    public Integer getCaseNumber() {
         return caseNumber;
     }
 
-    public void setCaseNumber(int caseNumber) {
+    public void setCaseNumber(Integer caseNumber) {
         this.caseNumber = caseNumber;
     }
 
@@ -71,11 +74,12 @@ public class CourtCase {
         this.caseStatus = caseStatus;
     }
 
-    public Integer getCourtId() {
-        return courtId;
+    
+    public Court getCourt() {
+        return court;
     }
 
-    public void setCourtId(Integer courtId) {
-        this.courtId = courtId;
+    public void setCourt(Court court) {
+        this.court = court;
     }
 }

@@ -1,5 +1,4 @@
 package com.mycompany.cms.seed;
-
 import com.mycompany.cms.entity.CourtCase;
 import com.mycompany.cms.entity.Verdict;
 import jakarta.persistence.EntityManager;
@@ -21,29 +20,21 @@ public final class VerdictSeeder {
             CourtCase case101 = entityManager.find(CourtCase.class, 101);
             CourtCase case201 = entityManager.find(CourtCase.class, 201);
 
-            if (case101 != null && entityManager.find(Verdict.class, 1) == null) {
-                Verdict verdict1 = new Verdict();
-                verdict1.setVerdictId(1);
-                verdict1.setVerdictDate(LocalDate.of(2026, 11, 28));
-                verdict1.setDecision(
-                    "Civil claim dismissed due to insufficient evidence"
-                );
-                verdict1.setCourtCase(case101);
+            seedVerdict(
+                entityManager,
+                1,
+                LocalDate.of(2026, 11, 28),
+                "Civil claim dismissed due to insufficient evidence",
+                case101
+            );
 
-                entityManager.persist(verdict1);
-            }
-
-            if (case201 != null && entityManager.find(Verdict.class, 2) == null) {
-                Verdict verdict2 = new Verdict();
-                verdict2.setVerdictId(2);
-                verdict2.setVerdictDate(LocalDate.of(2026, 12, 2));
-                verdict2.setDecision(
-                    "Appeal rejected; original judgment upheld"
-                );
-                verdict2.setCourtCase(case201);
-
-                entityManager.persist(verdict2);
-            }
+            seedVerdict(
+                entityManager,
+                2,
+                LocalDate.of(2026, 12, 2),
+                "Appeal rejected; original judgment upheld",
+                case201
+            );
 
             transaction.commit();
             System.out.println("Verdict seeding completed.");
@@ -54,5 +45,44 @@ public final class VerdictSeeder {
             }
             throw exception;
         }
+    }
+
+    private static void seedVerdict(
+        EntityManager entityManager,
+        Integer verdictId,
+        LocalDate verdictDate,
+        String decision,
+        CourtCase courtCase
+    ) {
+        if (courtCase == null) {
+            System.out.println(
+                "Skipping verdict " + verdictId + ": court case not found."
+            );
+            return;
+        }
+
+        boolean verdictIdExists =
+            entityManager.find(Verdict.class, verdictId) != null;
+
+        boolean caseAlreadyHasVerdict =
+            entityManager.createQuery(
+                    "SELECT COUNT(v) FROM Verdict v WHERE v.courtCase = :courtCase",
+                    Long.class
+                )
+                .setParameter("courtCase", courtCase)
+                .getSingleResult() > 0;
+
+        if (verdictIdExists || caseAlreadyHasVerdict) {
+            return;
+        }
+
+        Verdict verdict = new Verdict(
+            verdictId,
+            verdictDate,
+            decision,
+            courtCase
+        );
+
+        entityManager.persist(verdict);
     }
 }

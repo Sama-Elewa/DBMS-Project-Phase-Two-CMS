@@ -1,6 +1,5 @@
 package com.mycompany.cms.entity;
 
-import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.IdClass;
@@ -16,25 +15,29 @@ import java.util.Objects;
 public class LawyerLitigant {
 
     @Id
-    @ManyToOne
-    @JoinColumn(name = "lawyer_license_no", nullable = false)
+    @ManyToOne(optional = false)
+    @JoinColumn(
+        name = "license_number",
+        referencedColumnName = "license_number",
+        nullable = false
+    )
     private Lawyer lawyer;
 
     @Id
-    @ManyToOne
-    @JoinColumn(name = "litigant_id", nullable = false)
+    @ManyToOne(optional = false)
+    @JoinColumn(
+        name = "litigant_id",
+        referencedColumnName = "litigant_id",
+        nullable = false
+    )
     private Litigant litigant;
-
-    @Column(name = "representation_type", length = 80)
-    private String representationType;
 
     public LawyerLitigant() {
     }
 
-    public LawyerLitigant(Lawyer lawyer, Litigant litigant, String representationType) {
+    public LawyerLitigant(Lawyer lawyer, Litigant litigant) {
         this.lawyer = lawyer;
         this.litigant = litigant;
-        this.representationType = representationType;
     }
 
     public Lawyer getLawyer() {
@@ -53,41 +56,32 @@ public class LawyerLitigant {
         this.litigant = litigant;
     }
 
-    public String getRepresentationType() {
-        return representationType;
-    }
-
-    public void setRepresentationType(String representationType) {
-        this.representationType = representationType;
-    }
-
-    @Override
-    public String toString() {
-        return "LawyerLitigant{" +
-                "lawyerLicenseNo=" + (lawyer != null ? lawyer.getBarLicenseNo() : null) +
-                ", litigant=" + litigant +
-                ", representationType='" + representationType + '\'' +
-                '}';
-    }
-
     public static class LawyerLitigantId implements Serializable {
+
+        private static final long serialVersionUID = 1L;
+
         private String lawyer;
-        private int litigant;
+        private Integer litigant;
 
         public LawyerLitigantId() {
         }
 
-        public LawyerLitigantId(String lawyer, int litigant) {
+        public LawyerLitigantId(String lawyer, Integer litigant) {
             this.lawyer = lawyer;
             this.litigant = litigant;
         }
 
         @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-            if (!(o instanceof LawyerLitigantId that)) return false;
-            return litigant == that.litigant &&
-                   Objects.equals(lawyer, that.lawyer);
+        public boolean equals(Object object) {
+            if (this == object) {
+                return true;
+            }
+            if (!(object instanceof LawyerLitigantId)) {
+                return false;
+            }
+            LawyerLitigantId that = (LawyerLitigantId) object;
+            return Objects.equals(lawyer, that.lawyer)
+                    && Objects.equals(litigant, that.litigant);
         }
 
         @Override

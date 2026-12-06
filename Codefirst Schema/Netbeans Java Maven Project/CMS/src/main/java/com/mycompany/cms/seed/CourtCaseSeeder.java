@@ -14,10 +14,19 @@ public class CourtCaseSeeder {
             transaction.begin();
 
             CourtCase case1 = new CourtCase(
-                    101, "Civil", LocalDate.parse("2026-11-01"), "Closed", 1
+                    101,
+                    "Civil",
+                    LocalDate.of(2025, 11, 1),
+                    "Closed",
+                    1
             );
+
             CourtCase case2 = new CourtCase(
-                    102, "Criminal", LocalDate.parse(" 2026-11-03".trim()), "Appealed", 2
+                    201,
+                    "Criminal",
+                    LocalDate.of(2025, 11, 3),
+                    "Appealed",
+                    2
             );
 
             entityManager.persist(case1);

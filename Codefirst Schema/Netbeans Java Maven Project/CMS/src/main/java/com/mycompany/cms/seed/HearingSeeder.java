@@ -20,32 +20,40 @@ public final class HearingSeeder {
         try {
             transaction.begin();
 
-            CourtCase courtCase = entityManager.find(CourtCase.class, 101);
+            CourtCase case101 = entityManager.find(CourtCase.class, 101);
+            CourtCase case201 = entityManager.find(CourtCase.class, 201);
 
-            List<CourtRoom> courtRooms = entityManager
-                    .createQuery("SELECT room FROM CourtRoom room", CourtRoom.class)
-                    .setMaxResults(1)
-                    .getResultList();
+            CourtRoom room101 = findRoom(entityManager, 1, 101);
+            CourtRoom room201 = findRoom(entityManager, 2, 201);
 
-            if (courtCase == null) {
+            if (case101 == null || case201 == null) {
                 throw new IllegalStateException(
-                        "Cannot seed hearing: CourtCase with case number 101 was not found."
+                        "Cannot seed hearings: a required CourtCase was not found."
                 );
             }
 
-            if (courtRooms.isEmpty()) {
+            if (room101 == null || room201 == null) {
                 throw new IllegalStateException(
-                        "Cannot seed hearing: no CourtRoom records were found."
+                        "Cannot seed hearings: a required CourtRoom was not found."
                 );
             }
 
             entityManager.persist(new Hearing(
-                    courtCase,
-                    courtRooms.get(0),
-                    LocalDate.of(2026, 12, 15),
-                    LocalTime.of(10, 30),
-                    "Scheduled",
-                    "Initial hearing session"
+                    1,
+                    LocalDate.parse("2026-11-21"),
+                    LocalTime.parse("09:00:00"),
+                    "Completed",
+                    case101,
+                    room101
+            ));
+
+            entityManager.persist(new Hearing(
+                    2,
+                    LocalDate.parse("2026-11-27"),
+                    LocalTime.parse("10:30:00"),
+                    "Completed",
+                    case201,
+                    room201
             ));
 
             transaction.commit();
@@ -56,5 +64,22 @@ public final class HearingSeeder {
             }
             throw exception;
         }
+    }
+
+    private static CourtRoom findRoom(EntityManager entityManager,
+                                      Integer courtId,
+                                      Integer roomNumber) {
+        List<CourtRoom> rooms = entityManager.createQuery(
+                        "SELECT room FROM CourtRoom room "
+                                + "WHERE room.court.courtId = :courtId "
+                                + "AND room.roomNumber = :roomNumber",
+                        CourtRoom.class
+                )
+                .setParameter("courtId", courtId)
+                .setParameter("roomNumber", roomNumber)
+                .setMaxResults(1)
+                .getResultList();
+
+        return rooms.isEmpty() ? null : rooms.get(0);
     }
 }

@@ -2,8 +2,6 @@ package com.mycompany.cms.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinColumns;
@@ -17,44 +15,42 @@ import java.time.LocalTime;
 public class Hearing {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "hearing_id")
+    @Column(name = "hearing_id", nullable = false)
     private Integer hearingId;
+
+    @Column(name = "hearing_date", nullable = false)
+    private LocalDate hearingDate;
+
+    @Column(name = "hearing_time", nullable = false)
+    private LocalTime hearingTime;
+
+    @Column(name = "status", nullable = false, length = 50)
+    private String status;
+
 
     @ManyToOne
     @JoinColumn(name = "case_number", nullable = false)
     private CourtCase courtCase;
 
-    @ManyToOne
+    @ManyToOne(optional = false)
     @JoinColumns({
-        @JoinColumn(name = "court_id", referencedColumnName = "court_id"),
-        @JoinColumn(name = "room_number", referencedColumnName = "room_number")
+        @JoinColumn(name = "court_id", referencedColumnName = "court_id", nullable = false),
+        @JoinColumn(name = "room_number", referencedColumnName = "room_number", nullable = false)
     })
-    private CourtRoom courtRoom;
-
-    @Column(name = "hearing_date", nullable = false)
-    private LocalDate hearingDate;
-
-    @Column(name = "hearing_time")
-    private LocalTime hearingTime;
-
-    @Column(name = "status", length = 50)
-    private String status;
-
-    @Column(name = "notes", length = 300)
-    private String notes;
+    private CourtRoom room;
 
     public Hearing() {
     }
 
-    public Hearing(CourtCase courtCase, CourtRoom courtRoom, LocalDate hearingDate,
-                   LocalTime hearingTime, String status, String notes) {
-        this.courtCase = courtCase;
-        this.courtRoom = courtRoom;
+    public Hearing(Integer hearingId, LocalDate hearingDate,
+                   LocalTime hearingTime, String status,
+                   CourtCase courtCase, CourtRoom room) {
+        this.hearingId = hearingId;
         this.hearingDate = hearingDate;
         this.hearingTime = hearingTime;
         this.status = status;
-        this.notes = notes;
+        this.courtCase = courtCase;
+        this.room = room;
     }
 
     public Integer getHearingId() {
@@ -63,22 +59,6 @@ public class Hearing {
 
     public void setHearingId(Integer hearingId) {
         this.hearingId = hearingId;
-    }
-
-    public CourtCase getCourtCase() {
-        return courtCase;
-    }
-
-    public void setCourtCase(CourtCase courtCase) {
-        this.courtCase = courtCase;
-    }
-
-    public CourtRoom getCourtRoom() {
-        return courtRoom;
-    }
-
-    public void setCourtRoom(CourtRoom courtRoom) {
-        this.courtRoom = courtRoom;
     }
 
     public LocalDate getHearingDate() {
@@ -105,21 +85,19 @@ public class Hearing {
         this.status = status;
     }
 
-    public String getNotes() {
-        return notes;
+    public CourtCase getCourtCase() {
+        return courtCase;
     }
 
-    public void setNotes(String notes) {
-        this.notes = notes;
+    public void setCourtCase(CourtCase courtCase) {
+        this.courtCase = courtCase;
     }
 
-    @Override
-    public String toString() {
-        return "Hearing{" +
-                "hearingId=" + hearingId +
-                ", caseNumber=" + (courtCase != null ? courtCase.getCaseNumber() : null) +
-                ", hearingDate=" + hearingDate +
-                ", status='" + status + '\'' +
-                '}';
+    public CourtRoom getRoom() {
+        return room;
+    }
+
+    public void setRoom(CourtRoom room) {
+        this.room = room;
     }
 }

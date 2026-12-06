@@ -15,7 +15,7 @@ public class Verdict {
 
     @Id
     @Column(name = "verdict_id", nullable = false)
-    private int verdictId;
+    private Integer verdictId;
 
     @Column(name = "verdict_date", nullable = false)
     private LocalDate verdictDate;
@@ -23,35 +23,31 @@ public class Verdict {
     @Column(name = "decision", nullable = false, columnDefinition = "TEXT")
     private String decision;
 
-    @Column(name = "case_number", nullable = false, unique = true)
-    private int caseNumber;
-
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(
         name = "case_number",
         referencedColumnName = "case_number",
-        insertable = false,
-        updatable = false
+        nullable = false,
+        unique = true
     )
-    private CourtCase courtcase;
+    private CourtCase courtCase;
 
-    // Required by JPA
     public Verdict() {
     }
 
-    public Verdict(int verdictId, LocalDate verdictDate,
-                   String decision, CourtCase courtcase) {
+    public Verdict(Integer verdictId, LocalDate verdictDate,
+                   String decision, CourtCase courtCase) {
         this.verdictId = verdictId;
         this.verdictDate = verdictDate;
         this.decision = decision;
-        setCourtCase(courtcase);
+        this.courtCase = courtCase;
     }
 
-    public int getVerdictId() {
+    public Integer getVerdictId() {
         return verdictId;
     }
 
-    public void setVerdictId(int verdictId) {
+    public void setVerdictId(Integer verdictId) {
         this.verdictId = verdictId;
     }
 
@@ -71,20 +67,11 @@ public class Verdict {
         this.decision = decision;
     }
 
-    public int getCaseNumber() {
-        return caseNumber;
-    }
-
-    public void setCaseNumber(int caseNumber) {
-        this.caseNumber = caseNumber;
-    }
-
     public CourtCase getCourtCase() {
-        return courtcase;
+        return courtCase;
     }
 
-    public void setCourtCase(CourtCase courtcase) {
-        this.courtcase = courtcase;
-        this.caseNumber = courtcase != null ? courtcase.getCaseNumber() : 0;
+    public void setCourtCase(CourtCase courtCase) {
+        this.courtCase = courtCase;
     }
 }
