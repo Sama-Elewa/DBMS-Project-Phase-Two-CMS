@@ -7,11 +7,23 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinColumns;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
 @Entity
-@Table(name = "hearing")
+@Table(
+    name = "hearing",
+    uniqueConstraints = @UniqueConstraint(
+        name = "uq_hearing_room_schedule",
+        columnNames = {
+            "court_id",
+            "room_number",
+            "hearing_date",
+            "hearing_time"
+        }
+    )
+)
 public class Hearing {
 
     @Id
@@ -26,7 +38,6 @@ public class Hearing {
 
     @Column(name = "status", nullable = false, length = 50)
     private String status;
-
 
     @ManyToOne
     @JoinColumn(name = "case_number", nullable = false)
